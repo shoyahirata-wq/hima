@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>動物スライドパズル</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="container">
+    <h1>🧩 動物スライドパズル</h1>
+
+    <div class="animal-selector">
+      <button class="animal-btn active" data-emoji="🐱">🐱</button>
+      <button class="animal-btn" data-emoji="🐶">🐶</button>
+      <button class="animal-btn" data-emoji="🐼">🐼</button>
+      <button class="animal-btn" data-emoji="🦊">🦊</button>
+      <button class="animal-btn" data-emoji="🐨">🐨</button>
+      <button class="animal-btn" data-emoji="🐸">🐸</button>
+    </div>
+
+    <div class="preview-area">
+      <div class="preview-label">目標</div>
+      <canvas id="previewCanvas" width="90" height="90"></canvas>
+    </div>
+
+    <div class="stats">
+      <div class="stat">手数: <strong id="moves">0</strong></div>
+      <div class="stat">時間: <strong id="timer">0:00</strong></div>
+    </div>
+
+    <div class="puzzle-board" id="board"></div>
+
+    <button class="shuffle-btn" id="shuffleBtn">シャッフル</button>
+  </div>
+
+  <div class="overlay hidden" id="winOverlay">
+    <div class="win-modal">
+      <div class="win-emoji">🎉</div>
+      <h2>クリア！</h2>
+      <p id="winMessage"></p>
+      <button id="playAgainBtn">もう一度</button>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
