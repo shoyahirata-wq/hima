@@ -8,40 +8,25 @@ let moveCount = 0;
 let timerInterval = null;
 let seconds = 0;
 let gameStarted = false;
-let currentEmoji = '🐱';
-let emojiImageUrl = '';
+let currentImageUrl = 'images/cat.png';
 
-const board       = document.getElementById('board');
-const movesEl     = document.getElementById('moves');
-const timerEl     = document.getElementById('timer');
-const shuffleBtn  = document.getElementById('shuffleBtn');
-const winOverlay  = document.getElementById('winOverlay');
-const winMessage  = document.getElementById('winMessage');
+const board        = document.getElementById('board');
+const movesEl      = document.getElementById('moves');
+const timerEl      = document.getElementById('timer');
+const shuffleBtn   = document.getElementById('shuffleBtn');
+const winOverlay   = document.getElementById('winOverlay');
+const winMessage   = document.getElementById('winMessage');
 const playAgainBtn = document.getElementById('playAgainBtn');
 const previewCanvas = document.getElementById('previewCanvas');
 
-// --- Emoji image generation ---
-
-function generateEmojiImage(emoji) {
-  const canvas = document.createElement('canvas');
-  canvas.width = IMAGE_SIZE;
-  canvas.height = IMAGE_SIZE;
-  const ctx = canvas.getContext('2d');
-  ctx.font = `${IMAGE_SIZE * 0.85}px serif`;
-  ctx.textAlign = 'center';
-  ctx.textBaseline = 'middle';
-  ctx.fillText(emoji, IMAGE_SIZE / 2, IMAGE_SIZE / 2);
-  return canvas.toDataURL();
-}
+// --- Preview ---
 
 function updatePreview() {
   const ctx = previewCanvas.getContext('2d');
   const size = previewCanvas.width;
-  ctx.clearRect(0, 0, size, size);
-  ctx.font = `${size * 0.85}px serif`;
-  ctx.textAlign = 'center';
-  ctx.textBaseline = 'middle';
-  ctx.fillText(currentEmoji, size / 2, size / 2);
+  const img = new Image();
+  img.onload = () => ctx.drawImage(img, 0, 0, size, size);
+  img.src = currentImageUrl;
 }
 
 // --- Tile / game logic ---
@@ -68,7 +53,6 @@ function swapTiles(a, b) {
 
 function shuffle() {
   initTiles();
-  // 200回ランダムな合法手を繰り返してシャッフル（必ず解ける状態になる）
   let prevBlank = -1;
   for (let i = 0; i < 200; i++) {
     const neighbors = getNeighbors(blankPos).filter(n => n !== prevBlank);
@@ -120,7 +104,7 @@ function render() {
     if (!isBlank) {
       const tileRow = Math.floor(tileNum / GRID);
       const tileCol = tileNum % GRID;
-      div.style.backgroundImage = `url(${emojiImageUrl})`;
+      div.style.backgroundImage = `url(${currentImageUrl})`;
       div.style.backgroundSize = `${IMAGE_SIZE}px ${IMAGE_SIZE}px`;
       div.style.backgroundPosition = `-${tileCol * TILE_SIZE}px -${tileRow * TILE_SIZE}px`;
       div.addEventListener('click', () => handleTileClick(pos));
@@ -166,8 +150,7 @@ document.querySelectorAll('.animal-btn').forEach(btn => {
   btn.addEventListener('click', () => {
     document.querySelectorAll('.animal-btn').forEach(b => b.classList.remove('active'));
     btn.classList.add('active');
-    currentEmoji = btn.dataset.emoji;
-    emojiImageUrl = generateEmojiImage(currentEmoji);
+    currentImageUrl = btn.dataset.image;
     updatePreview();
     shuffle();
   });
@@ -181,6 +164,5 @@ playAgainBtn.addEventListener('click', () => {
 });
 
 // --- Init ---
-emojiImageUrl = generateEmojiImage(currentEmoji);
 updatePreview();
 shuffle();
